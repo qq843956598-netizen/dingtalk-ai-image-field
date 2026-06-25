@@ -1,0 +1,190 @@
+{
+  "name": {
+    "zh-CN": "AI 生图"
+  },
+  "i18nMap": {
+    "zh-CN": {
+      "promptLabel": "图片描述",
+      "promptPlaceholder": "描述你想生成的画面，例如：一只在草地上奔跑的柴犬，写实风格",
+      "apiBaseLabel": "服务地址",
+      "apiBasePlaceholder": "请输入 API 地址，如 https://grsai.dakka.com.cn",
+      "modelLabel": "模型",
+      "ratioLabel": "图片比例",
+      "square": "1:1 方形",
+      "landscape": "16:9 横版",
+      "portrait": "9:16 竖版",
+      "qualityLabel": "图片质量",
+      "qualityAuto": "自动",
+      "qualityLow": "低",
+      "qualityMedium": "中",
+      "qualityHigh": "高",
+      "refFieldLabel": "参考图片",
+      "refLabel": "参考图片 URL（可选）",
+      "refPlaceholder": "每行一个图片 URL 或 base64 数据",
+      "apiKeyLabel": "API Key",
+      "apiKeyPlaceholder": "填写生图 API 的 Bearer Token（sk-xxx）",
+      "errApiBase": "API 地址格式不正确，需以 http:// 或 https:// 开头",
+      "errApiKey": "API Key 未填写，请在配置中填写",
+      "errRequest": "请求失败，请检查 API Key 和 API 地址",
+      "errFailed": "生图任务失败"
+    },
+    "en-US": {},
+    "ja-JP": {}
+  },
+  "isDebug": true,
+  "fields": [
+    {
+      "fieldType": "file",
+      "uiSchema": {
+        "fieldMetaEditor": {
+          "component": "FieldMetaEditor",
+          "props": {
+            "schema": {
+              "items": [
+                {
+                  "key": "prompt",
+                  "label": "${{promptLabel}}",
+                  "component": "Textarea",
+                  "props": {
+                    "placeholder": "${{promptPlaceholder}}",
+                    "enableFieldReference": true
+                  },
+                  "validator": {}
+                },
+                {
+                  "key": "apiBase",
+                  "label": "${{apiBaseLabel}}",
+                  "component": "Textarea",
+                  "props": {
+                    "placeholder": "${{apiBasePlaceholder}}"
+                  },
+                  "validator": {
+                    "required": true
+                  }
+                },
+                {
+                  "key": "model",
+                  "label": "${{modelLabel}}",
+                  "component": "SingleSelect",
+                  "props": {
+                    "defaultValue": "gpt-image-2",
+                    "options": [
+                      {
+                        "key": "gpt-image-2",
+                        "title": "gpt-image-2"
+                      },
+                      {
+                        "key": "gpt-image-2-vip",
+                        "title": "gpt-image-2-vip"
+                      }
+                    ]
+                  },
+                  "validator": {
+                    "required": true
+                  }
+                },
+                {
+                  "key": "aspectRatio",
+                  "label": "${{ratioLabel}}",
+                  "component": "SingleSelect",
+                  "props": {
+                    "defaultValue": "1024x1024",
+                    "options": [
+                      {
+                        "key": "1024x1024",
+                        "title": "${{square}}"
+                      },
+                      {
+                        "key": "1792x1024",
+                        "title": "${{landscape}}"
+                      },
+                      {
+                        "key": "1024x1792",
+                        "title": "${{portrait}}"
+                      }
+                    ]
+                  },
+                  "validator": {
+                    "required": true
+                  }
+                },
+                {
+                  "key": "quality",
+                  "label": "${{qualityLabel}}",
+                  "component": "SingleSelect",
+                  "props": {
+                    "defaultValue": "auto",
+                    "options": [
+                      {
+                        "key": "auto",
+                        "title": "${{qualityAuto}}"
+                      },
+                      {
+                        "key": "low",
+                        "title": "${{qualityLow}}"
+                      },
+                      {
+                        "key": "medium",
+                        "title": "${{qualityMedium}}"
+                      },
+                      {
+                        "key": "high",
+                        "title": "${{qualityHigh}}"
+                      }
+                    ]
+                  },
+                  "validator": {
+                    "required": true
+                  }
+                },
+                {
+                  "key": "apiKey",
+                  "label": "${{apiKeyLabel}}",
+                  "component": "Textarea",
+                  "props": {
+                    "placeholder": "${{apiKeyPlaceholder}}"
+                  },
+                  "validator": {
+                    "required": true
+                  }
+                },
+                {
+                  "key": "refField",
+                  "label": "${{refFieldLabel}}",
+                  "component": "FieldSelect",
+                  "props": {
+                    "mode": "single",
+                    "supportTypes": [
+                      "file"
+                    ]
+                  },
+                  "validator": {}
+                },
+                {
+                  "key": "refUrls",
+                  "label": "${{refLabel}}",
+                  "component": "Textarea",
+                  "props": {
+                    "placeholder": "${{refPlaceholder}}"
+                  },
+                  "validator": {}
+                }
+              ]
+            }
+          }
+        }
+      },
+      "presetFieldConfig": {
+        "externalEditorConfig": {},
+        "fieldProperty": {}
+      },
+      "executeErrorMessages": {
+        "errApiBase": "${{errApiBase}}",
+        "errApiKey": "${{errApiKey}}",
+        "errRequest": "${{errRequest}}",
+        "errFailed": "${{errFailed}}"
+      }
+    }
+  ],
+  "extensionSubType": "faas"
+}
