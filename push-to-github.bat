@@ -34,11 +34,8 @@ if %HAS_CHANGES% equ 0 (
 )
 
 echo Committing changes...
-set /p MSG="Commit message (press Enter for default): "
-if "%MSG%"=="" set MSG=update: code changes
-
 git add -A
-git commit -m "%MSG%"
+git commit -m "update: %date% %time%"
 if %errorlevel% neq 0 (
     echo Commit failed.
     cmd /k
