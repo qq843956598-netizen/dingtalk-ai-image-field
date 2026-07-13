@@ -11,64 +11,48 @@ echo   dingtalk-ai-image-field
 echo ============================================
 echo.
 
-echo [1/4] Checking for changes...
+:: ── step 1: detect changes ──
+echo [1/3] Checking for changes...
 git status --short
 echo.
 
-:: Check if there are any changes or untracked files
-set HAS_CHANGES=0
-git diff --quiet --cached --exit-code 2>nul
-if %errorlevel% neq 0 set HAS_CHANGES=1
-git diff --quiet --exit-code 2>nul
-if %errorlevel% neq 0 set HAS_CHANGES=1
-git ls-files --others --exclude-standard --quiet 2>nul
-if %errorlevel% neq 0 set HAS_CHANGES=1
-git diff --quiet --cached --exit-code origin/main 2>nul
-set HAS_PUSH=%errorlevel%
+:: git status --porcelain: empty = no changes
+set CHANGES=
+for /f "delims=" %%a in ('git status --porcelain 2^>nul') do set CHANGES=%%a
 
-if %HAS_CHANGES% equ 1 (
+:: unpushed commits count
+set PUSH_COUNT=0
+for /f "delims=" %%a in ('git rev-list --count origin/main..HEAD 2^>nul') do set PUSH_COUNT=%%a
+
+:: ── step 2: commit if there are changes ──
+if defined CHANGES (
     echo Changes detected! Proceeding with commit...
-    echo.
 
-    echo [2/4] Committing changes...
     set /p MSG="  Enter commit message (or press Enter for default): "
 
-    if "%MSG%"=="" (
-        set MSG=update: code changes
-    )
-
+    setlocal enabledelayedexpansion
+    if "!MSG!"=="" set MSG=update: code changes
     git add -A
     git commit -m "!MSG!"
+    endlocal
 
     if %errorlevel% neq 0 (
         echo.
-        echo ERROR: Commit failed.
+        echo ERROR: Commit failed. Check the message above.
         cmd /k
         exit /b 1
     )
+    echo Commit done.
     echo.
 ) else (
-    echo [2/4] No local changes to commit.
+    echo [2/3] No local changes to commit.
     echo.
 )
 
-:: Compare local and remote
-git log origin/main..HEAD --oneline --quiet 2>nul
-if %errorlevel% neq 0 (
-    set HAS_PUSH=1
-) else (
-    :: try fallback
-    set HAS_PUSH=0
-    for /f %%i in ('git rev-list --count origin/main..HEAD 2^>nul') do (
-        if %%i gtr 0 set HAS_PUSH=1
-    )
-)
-
-if %HAS_PUSH% equ 0 (
-    echo [3/4] Already up-to-date. Nothing to push.
-    echo.
+:: ── step 3: push if needed ──
+if %PUSH_COUNT% equ 0 (
     echo ============================================
-    echo   DONE - Repo is synced!
+    echo   DONE - Repo is already synced!
     echo ============================================
     echo   https://github.com/qq843956598-netizen/dingtalk-ai-image-field
     echo.
@@ -76,12 +60,10 @@ if %HAS_PUSH% equ 0 (
     exit /b 0
 )
 
-echo [3/4] Commits to push:
+echo [3/3] Pushing %PUSH_COUNT% commit(s) to GitHub...
 git log origin/main..HEAD --oneline
 echo.
 
-echo [4/4] Pushing to GitHub...
-echo.
 git push origin main
 
 if %errorlevel% equ 0 (
@@ -90,20 +72,13 @@ if %errorlevel% equ 0 (
     echo   PUSH SUCCESS!
     echo ============================================
     echo   https://github.com/qq843956598-netizen/dingtalk-ai-image-field
-    echo ============================================
 ) else (
     echo.
     echo ============================================
     echo   PUSH FAILED (exit code: %errorlevel%)
     echo ============================================
-    echo.
-    echo   Troubleshooting:
-    echo   1. Create PAT: https://github.com/settings/tokens/new
-    echo      (check "repo" scope, copy the ghp_ token)
-    echo   2. Then run in CMD:
-    echo      git push origin main
-    echo      Username = your GitHub username
-    echo      Password = paste your PAT
+    echo   Create PAT: https://github.com/settings/tokens/new
+    echo   (check "repo" scope, copy the ghp_ token)
 )
 
 echo.
