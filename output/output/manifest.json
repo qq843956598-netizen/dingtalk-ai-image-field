@@ -6,24 +6,30 @@
     "zh-CN": {
       "promptLabel": "图片描述",
       "promptPlaceholder": "描述你想生成的画面，例如：一只在草地上奔跑的柴犬，写实风格",
-      "apiBaseLabel": "服务地址",
-      "apiBasePlaceholder": "请输入 API 地址，如 https://grsai.dakka.com.cn",
       "modelLabel": "模型",
       "ratioLabel": "图片比例",
-      "square": "1:1 方形",
-      "landscape": "16:9 横版",
-      "portrait": "9:16 竖版",
+      "square": "1:1 方形 1024x1024",
+      "landscape": "16:9 横版 1672x941",
+      "portrait": "9:16 竖版 941x1672",
+      "ratio_4_3": "4:3 1443x1090",
+      "ratio_3_4": "3:4 1090x1443",
+      "ratio_3_2": "3:2 1536x1024",
+      "ratio_2_3": "2:3 1024x1536",
+      "ratio_5_4": "5:4 1408x1120",
+      "ratio_4_5": "4:5 1120x1408",
+      "ratio_21_9": "21:9 1920x832",
+      "ratio_9_21": "9:21 832x1920",
+      "ratio_1_2": "1:2 896x1792",
+      "ratio_2_1": "2:1 1792x896",
       "qualityLabel": "图片质量",
-      "qualityAuto": "自动",
-      "qualityLow": "低",
-      "qualityMedium": "中",
-      "qualityHigh": "高",
+      "quality1K": "1K",
+      "quality2K": "2K",
+      "quality4K": "4K",
       "refFieldLabel": "参考图片",
       "refLabel": "参考图片 URL（可选）",
       "refPlaceholder": "每行一个图片 URL 或 base64 数据",
       "apiKeyLabel": "API Key",
       "apiKeyPlaceholder": "填写生图 API 的 Bearer Token（sk-xxx）",
-      "errApiBase": "API 地址格式不正确，需以 http:// 或 https:// 开头",
       "errApiKey": "API Key 未填写，请在配置中填写",
       "errRequest": "请求失败，请检查 API Key 和 API 地址",
       "errFailed": "生图任务失败"
@@ -48,15 +54,6 @@
                   "props": {
                     "placeholder": "${{promptPlaceholder}}",
                     "enableFieldReference": true
-                  },
-                  "validator": {}
-                },
-                {
-                  "key": "apiBase",
-                  "label": "${{apiBaseLabel}}",
-                  "component": "Textarea",
-                  "props": {
-                    "placeholder": "${{apiBasePlaceholder}}"
                   },
                   "validator": {
                     "required": true
@@ -95,12 +92,52 @@
                         "title": "${{square}}"
                       },
                       {
-                        "key": "1792x1024",
+                        "key": "1672x941",
                         "title": "${{landscape}}"
                       },
                       {
-                        "key": "1024x1792",
+                        "key": "941x1672",
                         "title": "${{portrait}}"
+                      },
+                      {
+                        "key": "1443x1090",
+                        "title": "${{ratio_4_3}}"
+                      },
+                      {
+                        "key": "1090x1443",
+                        "title": "${{ratio_3_4}}"
+                      },
+                      {
+                        "key": "1536x1024",
+                        "title": "${{ratio_3_2}}"
+                      },
+                      {
+                        "key": "1024x1536",
+                        "title": "${{ratio_2_3}}"
+                      },
+                      {
+                        "key": "1408x1120",
+                        "title": "${{ratio_5_4}}"
+                      },
+                      {
+                        "key": "1120x1408",
+                        "title": "${{ratio_4_5}}"
+                      },
+                      {
+                        "key": "1920x832",
+                        "title": "${{ratio_21_9}}"
+                      },
+                      {
+                        "key": "832x1920",
+                        "title": "${{ratio_9_21}}"
+                      },
+                      {
+                        "key": "896x1792",
+                        "title": "${{ratio_1_2}}"
+                      },
+                      {
+                        "key": "1792x896",
+                        "title": "${{ratio_2_1}}"
                       }
                     ]
                   },
@@ -113,23 +150,19 @@
                   "label": "${{qualityLabel}}",
                   "component": "SingleSelect",
                   "props": {
-                    "defaultValue": "auto",
+                    "defaultValue": "1K",
                     "options": [
                       {
-                        "key": "auto",
-                        "title": "${{qualityAuto}}"
+                        "key": "1K",
+                        "title": "${{quality1K}}"
                       },
                       {
-                        "key": "low",
-                        "title": "${{qualityLow}}"
+                        "key": "2K",
+                        "title": "${{quality2K}}"
                       },
                       {
-                        "key": "medium",
-                        "title": "${{qualityMedium}}"
-                      },
-                      {
-                        "key": "high",
-                        "title": "${{qualityHigh}}"
+                        "key": "4K",
+                        "title": "${{quality4K}}"
                       }
                     ]
                   },
@@ -153,7 +186,7 @@
                   "label": "${{refFieldLabel}}",
                   "component": "FieldSelect",
                   "props": {
-                    "mode": "single",
+                    "mode": "multiple",
                     "supportTypes": [
                       "file"
                     ]
@@ -179,7 +212,6 @@
         "fieldProperty": {}
       },
       "executeErrorMessages": {
-        "errApiBase": "${{errApiBase}}",
         "errApiKey": "${{errApiKey}}",
         "errRequest": "${{errRequest}}",
         "errFailed": "${{errFailed}}"

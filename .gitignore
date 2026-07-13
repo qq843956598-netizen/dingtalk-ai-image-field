@@ -18,6 +18,7 @@ config.json
 
 # ===== 工作目录（本地记忆、临时文件） =====
 .workbuddy/
+.codebuddy/
 
 # ===== 日志 =====
 *.log

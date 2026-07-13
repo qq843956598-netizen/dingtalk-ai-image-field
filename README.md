@@ -60,7 +60,11 @@ npm run start
 npm run pack
 ```
 
-生成的 `output/output.zip` 可提交到 [钉钉 AI 字段上架申请表单](https://alidocs.dingtalk.com/notable/share/form/v014j6OJ5jxepK0Eq3p_hERWDMS_Wqw4Upz) 审核上架。
+生成的 `output/output.zip` 可提交审核上架。上架申请入口请以官方文档为准：
+
+- [AI 表格 AI 字段开发指南（FaaS 版）](https://alidocs.dingtalk.com/i/nodes/1R7q3QmWeljPoM5BSGPbvaNO8xkXOEP2) — 官方开发指南，含上架流程说明
+- [钉钉 AI 表格帮助中心](https://wolai.dingtalk.com/iAA41DDCVKitBP6gFaBRnE) — 产品帮助与反馈入口
+- [钉钉开放平台](https://open.dingtalk.com/) — 可提交工单咨询上架流程
 
 ## 📁 项目结构
 
